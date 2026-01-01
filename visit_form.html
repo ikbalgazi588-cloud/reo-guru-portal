@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>REO GURU | Visit Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <style>
+        body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); min-height: 100vh; font-family: sans-serif; }
+        .form-card { background: #ffffff; border-top: 8px solid #2563eb; }
+        
+        /* Fix for iPhone input appearance - ensures dropdowns look like standard boxes */
+        select, input, button { 
+            -webkit-appearance: none; 
+            appearance: none;
+            border-radius: 8px; 
+        }
+        
+        /* Custom dropdown arrow for better visibility */
+        .select-wrapper { position: relative; }
+        .select-wrapper::after {
+            content: '▼';
+            font-size: 0.8rem;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            position: absolute;
+            pointer-events: none;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-3xl mx-auto form-card p-6 md:p-8 rounded-xl shadow-2xl">
+        <h1 class="text-2xl font-bold text-slate-800 uppercase tracking-tight">REO GURU - VISIT FORM</h1>
+        <p class="text-slate-600 mb-6 border-b pb-4">Mandatory: Complete after every store visit.</p>
+                
+        <form id="visitForm" class="space-y-6">
+            <div>
+                <label class="block font-bold text-slate-700 mb-2">1. Date of Visit *</label>
+                <input type="date" id="q1" required class="w-full border-slate-300 border p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+
+            <div>
+                <label class="block font-bold text-slate-700 mb-2">2. Choose REO's Name: *</label>
+                <div class="select-wrapper">
+                    <select id="q2" required class="w-full border-slate-300 border p-3 rounded-lg bg-white outline-none">
+                        <option value="" disabled selected>Select Name</option>
+                        <option>Amit Kumar</option>
+                        <option>Mahendra Jaiswal</option>
+                        <option>Aakash Kumar</option><option>Amar Bhatt</option><option>Arunava Bandopadhyay</option>
+                        <option>Ashish Kumar</option><option>Bikash Mallick</option><option>Daleep Singh</option>
+                        <option>Deepak Lashkari</option><option>Dhrubajyoti Kumar</option><option>Gagan Deep Singh</option>
+                        <option>Ganapati Gond</option><option>Gowthaman G</option><option>Imran Munawar Shaikh</option>
+                        <option>Jaydipsinh Chavda</option><option>Joseph Ashiq</option><option>Logesh C</option>
+                        <option>MM Manjunatha</option><option>Majjara Sai Mohan</option><option>Malusare Sumit</option>
+                        <option>Manish Sain</option><option>Md Zaffar Ansari</option><option>Mohamed Saqib</option>
+                        <option>Mohammed Yousuf Ahmed</option><option>Mukesh Dattu Rathod</option><option>Murugan E</option>
+                        <option>Nilesh Manohar Mohod</option><option>Pratheesh R</option><option>Rahul</option>
+                        <option>Ravi Parkash Dubey</option><option>Ravi Sharma</option><option>Sahil Kamaal</option>
+                        <option>Saurabh Gosai</option><option>Shaik Nisar Ahmed</option><option>Shrikant Kailash Sahu</option>
+                        <option>Solanki Janak Vipulbhai</option><option>Subodh Kumar</option><option>Surendra Kumar Yadav</option>
+                        <option>Vailla Arun</option><option>Vignesh Hr</option><option>Vijay Babu P</option>
+                        <option>Vikash Kumar Singh</option><option>Yunus Yusuf Khan</option><option>Others</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-bold text-slate-700 mb-2">3. Select sellout lead's name: *</label>
+                <div class="select-wrapper">
+                    <select id="q3" required class="w-full border-slate-300 border p-3 rounded-lg bg-white outline-none">
+                        <option value="" disabled selected>Select Lead Name</option>
+                        <option>Umang Kaushik (NORTH)</option>
+                        <option>Bighnaraj Mohapatra (EAST)</option>
+                        <option>Ravi Ranjan (AP TG & TN)</option>
+                        <option>Hasmitha Jain (KA & KL)</option>
+                        <option>Suresh Barnalikar (WEST)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-bold text-slate-700 mb-2">4. Select your Zone: *</label>
+                <div class="select-wrapper">
+                    <select id="q4" required class="w-full border-slate-300 border p-3 rounded-lg bg-white outline-none">
+                        <option value="" disabled selected>Select Zone</option>
+                        <option>East</option>
+                        <option>North</option>
+                        <option>South</option>
+                        <option>West</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-bold text-slate-700 mb-2">5. Store Channel: *</label>
+                <div class="select-wrapper">
+                    <select id="q5" required class="w-full border-slate-300 border p-3 rounded-lg bg-white outline-none">
+                        <option value="" disabled selected>Select Channel</option>
+                        <option>Retail GT</option>
+                        <option>Retail RMT</option>
+                        <option>Retail NMT</option>
+                        <option>Retail AF</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-2">6. Store name: *</label>
+                    <input type="text" id="q6" required class="w-full border-slate-300 border p-3 rounded-lg outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-2">7. Store Location:</label>
+                    <input type="text" id="q7" class="w-full border-slate-300 border p-3 rounded-lg outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-2">8. V5 Code of the ISP (If non ISP put NA) *</label>
+                    <input type="text" id="q8" required class="w-full border-slate-300 border p-3 rounded-lg outline-none">
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-bold text-slate-700 mb-2">9. Product Trained on: *</label>
+                <div class="select-wrapper">
+                    <select id="q9" required class="w-full border-slate-300 border p-3 rounded-lg bg-white outline-none">
+                        <option value="" disabled selected>Select Product</option>
+                        <option>NPD ROBO HOME MAPPING PRO S2 & Autobin S2</option>
+                        <option>NPD Tornado Vac</option>
+                        <option>home mapping Pro & Autobin vs Turbo</option>
+                        <option>NPD AP-230 & AP-270</option>
+                        <option>IOT + 2X Technology</option>
+                        <option>Retail 2X Life Product Benefits</option>
+                        <option>Jazz/Stylo IOT</option>
+                        <option>AWS 1600 and C500</option>
+                        <option>ROBO Vac N Mop Easy</option>
+                        <option>Blaze Insta</option>
+                        <option>Slimtech</option>
+                        <option>Neo</option>
+                        <option>Enhance NXT 2X</option>
+                        <option>Designo NXT UTC</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn" class="w-full bg-blue-600 text-white font-black py-5 rounded-xl hover:bg-blue-700 transition uppercase shadow-xl tracking-widest">
+                Submit Visit Report
+            </button>
+        </form>
+    </div>
+
+    <script>
+        const SUPABASE_URL = 'https://cvlhcoocgzybcynkcwym.supabase.co'; 
+        const SUPABASE_KEY = 'sb_publishable_uUaJY7ZGb3ADepFCkMszkA_vITlLQiv';
+        const { createClient } = supabase;
+        const _supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const form = document.getElementById('visitForm');
+        const btn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            btn.innerText = "UPLOADING TO CLOUD...";
+            btn.disabled = true;
+
+            const formData = {
+                date_of_visit: document.getElementById('q1').value,
+                reo_name: document.getElementById('q2').value,
+                sellout_lead_name: document.getElementById('q3').value,
+                zone: document.getElementById('q4').value,
+                store_channel: document.getElementById('q5').value,
+                store_name: document.getElementById('q6').value,
+                store_location: document.getElementById('q7').value,
+                v5_code: document.getElementById('q8').value,
+                product_trained_on: document.getElementById('q9').value
+            };
+
+            const { error } = await _supabase.from('demo_feedback').insert([formData]);
+            if (error) {
+                alert('Database Error: ' + error.message);
+            } else {
+                alert('Success! Data saved to Central Cloud.');
+                form.reset();
+            }
+            btn.innerText = "Submit Visit Report";
+            btn.disabled = false;
+        });
+    </script>
+</body>
+</html>

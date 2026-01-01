@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REO PRE DEMO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-gray-50 p-6">
+    <div class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-md">
+        <h1 class="text-2xl font-bold text-gray-800 mb-6">REO PRE DEMO</h1>
+        
+        <form id="demoForm" class="space-y-6">
+            <div>
+                <label class="block font-semibold">1. Date *</label>
+                <input type="date" id="date" required class="w-full border p-2 rounded mt-1">
+            </div>
+            <div>
+                <label class="block font-semibold">2. REO Name *</label>
+                <input type="text" id="reo_name" required placeholder="Enter your answer" class="w-full border p-2 rounded mt-1">
+            </div>
+            <div>
+                <label class="block font-semibold">3. Base Location</label>
+                <input type="text" id="base_location" placeholder="Enter your answer" class="w-full border p-2 rounded mt-1">
+            </div>
+            <div>
+                <label class="block font-semibold">4. State</label>
+                <input type="text" id="state" placeholder="Enter your answer" class="w-full border p-2 rounded mt-1">
+            </div>
+            <div>
+                <label class="block font-semibold">5. Zone *</label>
+                <input type="text" id="zone" required placeholder="Enter your answer" class="w-full border p-2 rounded mt-1">
+            </div>
+            <div>
+                <label class="block font-semibold">6. Customer Name *</label>
+                <input type="text" id="customer_name" required placeholder="Enter your answer" class="w-full border p-2 rounded mt-1">
+            </div>
+            <div>
+                <label class="block font-semibold">7. Customer Number *</label>
+                <input type="text" id="customer_number" required placeholder="Enter your answer" class="w-full border p-2 rounded mt-1">
+            </div>
+            <div>
+                <label class="block font-semibold">8. Customer City *</label>
+                <input type="text" id="customer_city" required placeholder="Enter your answer" class="w-full border p-2 rounded mt-1">
+            </div>
+            <div>
+                <label class="block font-semibold">9. Robo Model Name *</label>
+                <select id="robo_model" required class="w-full border p-2 rounded mt-1">
+                    <option value="Full Station">Full Station</option>
+                    <option value="Home Mapping Pro">Home Mapping Pro</option>
+                    <option value="L vac Pro">L vac Pro</option>
+                    <option value="Robo S2">Robo S2</option>
+                </select>
+            </div>
+
+            <button type="submit" id="submitBtn" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition">Submit Entry</button>
+        </form>
+    </div>
+
+    <script>
+        // FIXED URL AND KEY
+        const SUPABASE_URL = 'https://cvlhcoocgzybcynkcwym.supabase.co'; 
+        const SUPABASE_KEY = 'sb_publishable_uUaJY7ZGb3ADepFCkMszkA_vITlLQiv';
+        
+        // Correct initialization
+        const { createClient } = supabase;
+        const _supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const form = document.getElementById('demoForm');
+        const btn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            btn.innerText = "Sending to Cloud...";
+            btn.disabled = true;
+
+            const formData = {
+                date: document.getElementById('date').value,
+                reo_name: document.getElementById('reo_name').value,
+                base_location: document.getElementById('base_location').value,
+                state: document.getElementById('state').value,
+                zone: document.getElementById('zone').value,
+                customer_name: document.getElementById('customer_name').value,
+                customer_number: document.getElementById('customer_number').value,
+                customer_city: document.getElementById('customer_city').value,
+                robo_model: document.getElementById('robo_model').value
+            };
+
+            try {
+                const { error } = await _supabase.from('submissions').insert([formData]);
+                
+                if (error) {
+                    alert('Error: ' + error.message);
+                } else {
+                    alert('Success! Data is now in your Central Cloud.');
+                    form.reset();
+                }
+            } catch (err) {
+                alert('Connection Error: Check your internet.');
+            } finally {
+                btn.innerText = "Submit Entry";
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
